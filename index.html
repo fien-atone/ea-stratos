@@ -2,24 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Organizational Knowledge Graph</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>EA Stratos — Knowledge Graph</title>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <div id="canvas-container"></div>
 
 <div id="top-bar">
-  <h1>Knowledge Graph</h1>
+  <h1>EA Stratos</h1>
   <div class="tb-sep"></div>
   <div class="tb-group">
     <button class="tb-btn active" data-ds="logistics">Logistics</button>
     <button class="tb-btn" data-ds="ecommerce">E-Commerce</button>
     <button class="tb-btn" data-ds="saas">SaaS</button>
   </div>
-  <div class="tb-sep"></div>
+  <div class="tb-sep desktop-only"></div>
   <button class="tb-icon-btn" id="theme-toggle" title="Toggle theme">&#9788;</button>
-  <div id="search-container">
+  <button class="tb-icon-btn mobile-only" id="filter-toggle" title="Filters">&#9776;</button>
+  <div id="search-container" class="desktop-only">
     <span id="search-icon">&#128269;</span>
     <input id="search-input" type="text" placeholder="Search entities..." autocomplete="off">
     <div id="autocomplete"></div>
@@ -27,7 +28,12 @@
 </div>
 
 <div id="filters"></div>
-<div id="side-panel"><button id="panel-close">&times;</button><div id="panel-content"></div></div>
+
+<div id="side-panel">
+  <button id="panel-toggle" title="Toggle panel">&#9660;</button>
+  <button id="panel-close">&times;</button>
+  <div id="panel-content"></div>
+</div>
 
 <div id="event-panel">
   <label style="font-size:11px;color:var(--text3);">Event:</label>
@@ -36,7 +42,7 @@
   <span id="event-status"></span>
 </div>
 
-<div id="controls-legend">
+<div id="controls-legend" class="desktop-only">
   <div style="font-weight:600;margin-bottom:3px;color:var(--text);">Controls</div>
   <div class="ctrl-row"><span class="ctrl-key">LMB</span><span>Rotate</span></div>
   <div class="ctrl-row"><span class="ctrl-key">RMB</span><span>Pan</span></div>

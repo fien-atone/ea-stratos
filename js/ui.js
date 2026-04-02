@@ -250,7 +250,7 @@ function showEntityPanel(id, rels) {
     gaps.forEach(g => h += `<div class="rel-item" style="border-color:rgba(239,83,80,0.3);"><div class="rel-label" style="color:#ef5350;">&#9888;</div><div class="rel-target" style="color:#ef9a9a;">${g}</div></div>`);
   }
   content.innerHTML = h;
-  document.getElementById('side-panel').classList.add('open');
+  openPanel();
   content.querySelectorAll('.rel-item[data-ri]').forEach(it => it.addEventListener('click', () => showRelPanel(parseInt(it.dataset.ri))));
 }
 
@@ -270,7 +270,7 @@ function showRelPanel(idx) {
     <div class="rel-detail-row"><span class="rel-detail-label">Type</span><span class="rel-detail-value">${r.type}</span></div>
     <div class="rel-detail-row"><span class="rel-detail-label">Source</span><span class="rel-detail-value goto" data-goto="${r.source}">${s?.name || r.source}</span></div>
     <div class="rel-detail-row"><span class="rel-detail-label">Target</span><span class="rel-detail-value goto" data-goto="${r.target}">${t?.name || r.target}</span></div>`;
-  document.getElementById('side-panel').classList.add('open');
+  openPanel();
   content.querySelectorAll('.goto').forEach(el => el.addEventListener('click', () => selectEntity(el.dataset.goto)));
 }
 
@@ -307,8 +307,18 @@ function resetHighlights() {
   selectedEntity = null;
 }
 
+function openPanel() {
+  const panel = document.getElementById('side-panel');
+  panel.classList.add('open');
+  panel.classList.remove('collapsed');
+  const toggle = document.getElementById('panel-toggle');
+  if (toggle) toggle.innerHTML = '&#9660;';
+}
+
 export function closePanel() {
-  document.getElementById('side-panel').classList.remove('open');
+  const panel = document.getElementById('side-panel');
+  panel.classList.remove('open');
+  panel.classList.remove('collapsed');
   resetHighlights();
 }
 

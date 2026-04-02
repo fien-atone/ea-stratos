@@ -63,6 +63,33 @@ function init() {
     rebuild();
   });
 
+  // Mobile: filter toggle
+  const filterToggle = document.getElementById('filter-toggle');
+  if (filterToggle) {
+    filterToggle.addEventListener('click', () => {
+      document.getElementById('filters').classList.toggle('mobile-open');
+    });
+    // Close filters when tapping canvas
+    renderer.domElement.addEventListener('touchstart', () => {
+      document.getElementById('filters').classList.remove('mobile-open');
+    }, { passive: true });
+  }
+
+  // Mobile: panel collapse/expand toggle
+  const panelToggle = document.getElementById('panel-toggle');
+  if (panelToggle) {
+    panelToggle.addEventListener('click', () => {
+      const panel = document.getElementById('side-panel');
+      if (panel.classList.contains('collapsed')) {
+        panel.classList.remove('collapsed');
+        panelToggle.innerHTML = '&#9660;'; // down arrow
+      } else {
+        panel.classList.add('collapsed');
+        panelToggle.innerHTML = '&#9650;'; // up arrow
+      }
+    });
+  }
+
   // Animation loop
   animate(t => {
     Object.values(nodeMeshes).forEach(m => {
