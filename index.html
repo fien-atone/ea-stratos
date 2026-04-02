@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Organizational Knowledge Graph</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="canvas-container"></div>
+
+<div id="top-bar">
+  <h1>Knowledge Graph</h1>
+  <div class="tb-sep"></div>
+  <div class="tb-group">
+    <button class="tb-btn active" data-ds="logistics">Logistics</button>
+    <button class="tb-btn" data-ds="ecommerce">E-Commerce</button>
+    <button class="tb-btn" data-ds="saas">SaaS</button>
+  </div>
+  <div class="tb-sep"></div>
+  <button class="tb-icon-btn" id="theme-toggle" title="Toggle theme">&#9788;</button>
+  <div id="search-container">
+    <span id="search-icon">&#128269;</span>
+    <input id="search-input" type="text" placeholder="Search entities..." autocomplete="off">
+    <div id="autocomplete"></div>
+  </div>
+</div>
+
+<div id="filters"></div>
+<div id="side-panel"><button id="panel-close">&times;</button><div id="panel-content"></div></div>
+
+<div id="event-panel">
+  <label style="font-size:11px;color:var(--text3);">Event:</label>
+  <select id="event-select"></select>
+  <button id="trigger-btn">Trigger</button>
+  <span id="event-status"></span>
+</div>
+
+<div id="controls-legend">
+  <div style="font-weight:600;margin-bottom:3px;color:var(--text);">Controls</div>
+  <div class="ctrl-row"><span class="ctrl-key">LMB</span><span>Rotate</span></div>
+  <div class="ctrl-row"><span class="ctrl-key">RMB</span><span>Pan</span></div>
+  <div class="ctrl-row"><span class="ctrl-key">Scroll</span><span>Zoom</span></div>
+  <div class="ctrl-row"><span class="ctrl-key">Click</span><span>Select entity</span></div>
+  <div class="ctrl-row"><span class="ctrl-key">Esc</span><span>Deselect / close</span></div>
+</div>
+
+<div id="tooltip"><div class="tt-name"></div><div class="tt-type"></div></div>
+<div id="stats"></div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.163.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.163.0/examples/jsm/" } }
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
